@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>متجر الأجهزة الكهربائية — ElectroHome</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    /* عام */
+    :root{
+      --accent1: #00eaff; /* سماوي */
+      --accent2: #8a2be2; /* بنفسجي */
+      --bg1: #071029; /* داكن */
+    }
+    html,body{height:100%;}
+    body{
+      font-family: 'Cairo', sans-serif, system-ui;
+      background: linear-gradient(180deg,var(--bg1) 0%, #0b2340 50%, #081226 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* navbar */
+    .navbar{backdrop-filter: blur(6px); background:rgba(10,20,35,0.55);} 
+    .navbar-brand{font-weight:800; color:var(--accent1)!important; font-size:1.6rem}
+    .nav-link{color:rgba(255,255,255,0.9)!important; font-size:1.05rem}
+
+    /* hero carousel */
+    .carousel-item img{height:640px; object-fit:cover; filter:brightness(0.6);}
+    .hero-overlay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none}
+    .hero-card{pointer-events:auto; width:90%; max-width:980px; background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); padding:26px; border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.06)}
+    .hero-title{font-size:2.2rem; font-weight:800; color:var(--accent1)}
+    .hero-sub{color:rgba(255,255,255,0.9); margin-top:6px}
+    .contact-input{border-radius:40px; padding:14px 18px; border:none; outline:none; width:60%; min-width:220px}
+    .contact-btn{border-radius:40px; padding:12px 26px; font-weight:700}
+
+    /* controls */
+    .search-box{max-width:520px}
+
+    /* المنتجات */
+    .products-section{padding:80px 0}
+    .product-card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border-radius:16px; padding:18px; border:1px solid rgba(255,255,255,0.04); transition:transform .35s ease, box-shadow .35s ease}
+    .product-card:hover{transform:translateY(-12px) scale(1.02); box-shadow:0 20px 40px rgba(138,43,226,0.12)}
+.product-img {
+  width: 100%;
+  height: auto;     /* يخلي الصورة تاخد ارتفاعها الطبيعي */
+  border-radius: 12px;
+  object-fit: contain;  /* يضمن إن الصورة كاملة تظهر */
+  background-color: #fff; /* خلفية بيضاء لو فيه فراغات */
+  padding: 5px;     /* مسافة صغيرة حوالين الصورة */
+}
+    .price{font-weight:800; color:var(--accent2); font-size:1.25rem}
+
+    /* buttons */
+    .btn-accent{background:linear-gradient(90deg,var(--accent1), var(--accent2)); color:#071029; border:none}
+    .btn-outline-accent{border:1px solid rgba(255,255,255,0.08); color:var(--accent1)}
+
+    /* cart floating */
+    .cart-btn{position:fixed; left:20px; bottom:20px; z-index:1050; border-radius:50px; padding:14px 18px}
+
+    /* footer */
+    footer{background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.55)); padding:36px 0}
+
+    /* fade-in animation */
+    .fade-el{opacity:0; transform:translateY(24px) scale(.99); transition:all .8s cubic-bezier(.2,.9,.2,1)}
+    .fade-el.show{opacity:1; transform:translateY(0) scale(1)}
+
+    /* responsive tweaks */
+    @media (max-width:992px){
+      .carousel-item img{height:460px}
+      .hero-title{font-size:1.5rem}
+      .contact-input{width:62%}
+    }
+    @media (max-width:576px){
+      .hero-card{padding:16px}
+      .contact-input{width:100%}
+      .hero-title{font-size:1.25rem}
+      .product-img{height:180px}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">⚡ eng-Abrahiam Mohamed</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item px-2"><a class="nav-link" href="#products">المنتجات</a></li>
+          <li class="nav-item px-2"><a class="nav-link" href="العروض .html">العروض</a></li>
+          <li class="nav-item px-2"><a class="nav-link" href="col.html">تواصل</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO / SLIDER -->
+  <section class="position-relative">
+    <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+  </div>
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="img/11.jpeg" class="d-block w-100" alt="hero1">
+        </div>
+        <div class="carousel-item">
+          <img src="img/22.jpeg" class="d-block w-100" alt="hero2">
+        </div>
+        <div class="carousel-item">
+          <img src="img/33.jpeg" class="d-block w-100" alt="hero3">
+        </div>
+        <div class="carousel-item">
+          <img src="img/44.jpeg" class="d-block w-100" alt="hero3">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-overlay">
+      <div class="hero-card text-center">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+          <div>
+            <div class="hero-title">متجر الأجهزة الكهربائية - ElectroHome</div>
+            <div class="hero-sub">أفضل العروض على ثلاجات، غسالات، تكييفات، أفران وأكثر — توصيل سريع وضمان</div>
+          </div>
+          <div class="d-flex align-items-center mt-3 mt-lg-0">
+            <input id="contactInput" class="contact-input me-3" placeholder="تواصل مع المبرمج لحجز موقع — اكتب رقم أو ايميل" />
+            <button id="contactSend" class="btn btn-accent contact-btn">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERS & SEARCH -->
+  <section class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-outline-accent btn-sm" data-filter="all">الكل</button>
+        <button class="btn btn-outline-accent btn-sm" data-filter="fridge">لاب توب </button>
+        <button class="btn btn-outline-accent btn-sm" data-filter="washer">شاشه عرض </button>
+        <button class="btn btn-outline-accent btn-sm" data-filter="tv">ايفونات </button>
+        <button class="btn btn-outline-accent btn-sm" data-filter="ac">تبلت </button>
+      </div>
+      <div class="search-box ms-3">
+        <div class="input-group">
+          <input id="searchInput" type="text" class="form-control" placeholder="ابحث عن جهاز (مثال: ثلاجة سامسونج)">
+          <button id="searchBtn" class="btn btn-accent"><i class="bi bi-search"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="products-section container">
+    <h2 class="mb-4 display-6 fw-bold text-center fade-el">منتجاتنا المميزة</h2>
+    <div class="row g-4" id="productsGrid">
+
+      <!-- بطاقة منتج (كرر أو أضف) -->
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="fridge">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/9.jpg" class="product-img mb-3" alt="ثلاجة">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1"> ايفون  x max </h5>
+              <p class="mb-0 text-muted">مساحه 256  </p>
+            </div>
+            <div class="text-end">
+              <div class="price">12,500 ج.م</div>
+              <small class="text-muted d-block">ضمان 3 سنوات</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="washer">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/8.jpeg" class="product-img mb-3" alt="غسالة">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1">ايفون 13 برو ماكس </h5>
+              <p class="mb-0 text-muted">  مساحه 256   كرتونه</p>
+            </div>
+            <div class="text-end">
+              <div class="price">33,900 ج.م</div>
+              <small class="text-muted d-block">ضمان سنتان</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="tv">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/7.webp" class="product-img mb-3" alt="تلفزيون">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1">ايفون 17 برو ماكس </h5>
+              <p class="mb-0 text-muted"> مساحه 1 تيرا  زيرو  </p>
+            </div>
+            <div class="text-end">
+              <div class="price">55,750 ج.م</div>
+              <small class="text-muted d-block">توصيل مجاني</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="ac">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/6.webp" class="product-img mb-3" alt="موبايل ">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1">ايفون 16  </h5>
+              <p class="mb-0 text-muted">مساحه 256  زيرو </p>
+            </div>
+            <div class="text-end">
+              <div class="price">45,200 ج.م</div>
+              <small class="text-muted d-block"> التوصيل مجاني</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="fridge">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/5.webp" class="product-img mb-3" alt="موبايل">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1"> ايفون 13 برو ماكس  </h5>
+              <p class="mb-0 text-muted">مساحه 256  زيرو </p>
+            </div>
+            <div class="text-end">
+              <div class="price">38,000 ج.م</div>
+              <small class="text-muted d-block">ضمان 4 سنوات</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="tv">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/4.jpeg" class="product-img mb-3" alt="لاب توب ">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1">لاب نوب </h5>
+              <p class="mb-0 text-muted">ألوان رائعة +افضل معالج و كارت شاشه 2 جيجا </p>
+            </div>
+            <div class="text-end">
+              <div class="price">28,500 ج.م</div>
+              <small class="text-muted d-block">ضمان 3 سنوات</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="tv">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/3.jpeg" class="product-img mb-3" alt="لاب توب ">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1">تابلت   </h5>
+              <p class="mb-0 text-muted">افضل تبلت ف مصر </p>
+            </div>
+            <div class="text-end">
+              <div class="price">20,500 ج.م</div>
+              <small class="text-muted d-block">ضمان 3 سنوات</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="tv">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/2.jpeg" class="product-img mb-3" alt="لاب توب ">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1">شاشه عرض   </h5>
+              <p class="mb-0 text-muted">ألوان رائعة +افضل معالج و كارت شاشه 2 جيجا </p>
+            </div>
+            <div class="text-end">
+              <div class="price">9,500 ج.م</div>
+              <small class="text-muted d-block">ضمان 3 سنوات</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+      <div class="col-md-6 col-lg-4 fade-el product-item" data-category="tv">
+        <div class="product-card h-100 d-flex flex-column">
+          <img src="img/1.jpeg" class="product-img mb-3" alt="لاب توب ">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h5 class="mb-1">لاب نوب </h5>
+              <p class="mb-0 text-muted">ألوان رائعة +افضل معالج و كارت شاشه 2 جيجا </p>
+            </div>
+            <div class="text-end">
+              <div class="price">28,500 ج.م</div>
+              <small class="text-muted d-block">ضمان 3 سنوات</small>
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-accent w-50 details-btn">التفاصيل</button>
+            <button class="btn btn-accent w-50 add-cart">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+  </section>
+
+  <!-- OFFCANVAS CART -->
+  <div class="offcanvas offcanvas-start text-dark" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">سلة المشتريات</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-group mb-3" id="cartList"></ul>
+      <div class="d-flex justify-content-between align-items-center">
+        <strong>الإجمالي:</strong>
+        <div id="cartTotal">0 ج.م</div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-accent w-100">اتمام الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="openCart" class="btn btn-accent cart-btn shadow" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+    <i class="bi bi-cart3 me-2"></i>السلة <span id="cartCount" class="badge bg-white text-dark ms-2">0</span>
+  </button>
+
+  <!-- OFFERS -->
+  <section id="offers" class="container my-5">
+    <div class="row g-4">
+      <div class="col-md-8 fade-el">
+        <div class="p-4 rounded-4" style="background:linear-gradient(90deg, rgba(0,234,255,0.08), rgba(138,43,226,0.06))">
+          <h4 class="fw-bold">عرض الصيف — خصم حتى 20% على الأجهزة الكبيرة</h4>
+          <p class="mb-0">احصل على تركيب مجاني عند الشراء الآن + ضمان ممتد للمنتجات المشاركة.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-el">
+        <div class="p-4 rounded-4 bg-dark text-center border" style="border-color:rgba(255,255,255,0.04)">
+          <h5 class="fw-bold">استرجاع سهل</h5>
+          <p class="mb-0">استبدال أو استرجاع خلال 14 يوم</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container text-center">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <h5 class="fw-bold">Eng-Abrahiam Mohamed</h5>
+          <p class="mb-0">تواصل معنا: 01068061560-01227004788 — abrahiamohamed68@gmail.com</p>
+        </div>
+        <div class="col-md-6">
+          <small>© 2025 engemeer — جميع الحقوق محفوظة</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="modalTitle" class="modal-title">تفاصيل المنتج</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body d-flex gap-3 flex-wrap">
+          <img id="modalImg" src="" style="width:360px; height:240px; object-fit:cover; border-radius:10px">
+          <div>
+            <h4 id="modalPrice" class="text-danger"></h4>
+            <p id="modalDesc"></p>
+            <div class="mt-3">
+              <button id="modalAdd" class="btn btn-accent">أضف إلى السلة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Fade-in on scroll (IntersectionObserver)
+    const io = new IntersectionObserver((entries) =>{
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); })
+    }, {threshold:0.15});
+    document.querySelectorAll('.fade-el').forEach(el => io.observe(el));
+
+    // Filter buttons
+    const filterBtns = document.querySelectorAll('[data-filter]');
+    filterBtns.forEach(btn => btn.addEventListener('click', ()=>{
+      const f = btn.getAttribute('data-filter');
+      document.querySelectorAll('.product-item').forEach(it =>{
+        if(f==='all' || it.dataset.category===f) it.style.display='block'; else it.style.display='none';
+      })
+    }));
+
+    // Search
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.querySelectorAll('.product-item').forEach(it =>{
+        const title = it.querySelector('h5').innerText.toLowerCase();
+        it.style.display = title.includes(q) ? 'block' : 'none';
+      })
+    });
+
+    // CART functionality (in-memory)
+    const cart = [];
+    const cartList = document.getElementById('cartList');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+
+    function renderCart(){
+      cartList.innerHTML = '';
+      let total = 0;
+      cart.forEach((it, idx) =>{
+        total += it.price;
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+        li.innerHTML = `<div>${it.title} <small class=\"text-muted d-block\">${it.subtitle}</small></div><div>${it.price} ج.م <button data-idx=\"${idx}\" class=\"btn btn-sm btn-outline-danger ms-2 remove-item\">حذف</button></div>`;
+        cartList.appendChild(li);
+      });
+      cartCount.innerText = cart.length;
+      cartTotal.innerText = total + ' ج.م';
+      document.querySelectorAll('.remove-item').forEach(b=> b.addEventListener('click', (e)=>{ const i = +e.target.dataset.idx; cart.splice(i,1); renderCart(); }));
+    }
+
+    // Add to cart from product cards
+    document.querySelectorAll('.add-cart').forEach((btn, i)=>{
+      btn.addEventListener('click', (e)=>{
+        const card = e.target.closest('.product-card');
+        const title = card.querySelector('h5').innerText;
+        const priceText = card.querySelector('.price').innerText.replace(/[,\sج\.م]/g,'');
+        const price = parseInt(priceText) || 0;
+        const subtitle = card.querySelector('.text-muted').innerText;
+        cart.push({title, price, subtitle});
+        renderCart();
+        // small feedback
+        e.target.innerText = '✓ تم الإضافة'; setTimeout(()=> e.target.innerText='أضف إلى السلة', 1200);
+      })
+    });
+
+    // Details modal
+    const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+    let modalCurrent = null;
+    document.querySelectorAll('.details-btn').forEach((btn)=> btn.addEventListener('click', (e)=>{
+      const card = e.target.closest('.product-card');
+      const title = card.querySelector('h5').innerText;
+      const img = card.querySelector('img').src;
+      const price = card.querySelector('.price').innerText;
+      const desc = card.querySelector('.text-muted').innerText;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalImg').src = img;
+      document.getElementById('modalPrice').innerText = price;
+      document.getElementById('modalDesc').innerText = desc + '\nمواصفات تفصيلية متاحة عند الطلب.';
+      modalCurrent = {title, price: parseInt(price.replace(/[,\sج\.م]/g,'')) || 0, subtitle: desc};
+      productModal.show();
+    }));
+
+    // Add from modal
+    document.getElementById('modalAdd').addEventListener('click', ()=>{
+      if(modalCurrent) cart.push(modalCurrent), renderCart(), productModal.hide();
+    });
+
+    // Contact input action (dummy: يفتح نافذة واتساب برا)
+    document.getElementById('contactSend').addEventListener('click', ()=>{
+      const value = document.getElementById('contactInput').value.trim();
+      if(!value){
+        alert('من فضلك اكتب رقم تليفون أو ايميل'); return;
+      }
+      // هنا يمكن ربط إرسال حقيقي (API) أو فتح واتساب
+      const text = encodeURIComponent('مرحبًا، أود حجز موقع لمتجر أجهزة - تواصل: ' + value);
+      window.open('https://wa.me/201068061560?text='+text, '_blank');
+    });
+
+    // Enter key to search
+    document.getElementById('searchInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') document.getElementById('searchBtn').click(); });
+
+  </script>
+</body>
+</html>

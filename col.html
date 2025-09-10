@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر مبيعات المهندس ابراهيم محمد</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      font-family: "Tajawal", sans-serif;
+      color: #fff;
+    }
+    h2 {
+      margin: 30px 0;
+      text-align: center;
+      font-weight: bold;
+      color: #ffeb3b;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+      animation: fadeInDown 1.2s ease;
+    }
+    /* صور العروض */
+    .offer-img {
+      border-radius: 15px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+    }
+    .offer-img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+    /* Animations */
+    @keyframes fadeInUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeInDown {
+      from { transform: translateY(-40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    /* سلايدر مع تأثير Zoom */
+    .carousel-item img {
+      animation: zoomIn 6s ease infinite;
+      border-radius: 15px;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+    /* قسم تواصل معنا */
+    #contactForm {
+      background: #fff;
+      color: #333;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    #contactForm:hover {
+      transform: scale(1.02);
+    }
+    #contactForm button {
+      background: #25d366;
+      border: none;
+      transition: background 0.3s ease;
+    }
+    #contactForm button:hover {
+      background: #1ebc57;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- سلايدر العروض -->
+  <div id="offersCarousel" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel" data-bs-interval="3000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="img/33.jpeg" class="d-block w-100" alt="عرض 1">
+      </div>
+      <div class="carousel-item">
+        <img src="img/11.jpeg" class="d-block w-100" alt="عرض 2">
+      </div>
+      <div class="carousel-item">
+        <img src="img/22.jpeg" class="d-block w-100" alt="عرض 3">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#offersCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#offersCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+
+  <!-- تواصل معنا -->
+  <div class="container my-5">
+    <h2 class="text-center">📩 تواصل معنا</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <form id="contactForm" class="p-4">
+          <div class="mb-3">
+            <label for="email" class="form-label">📧 الإيميل</label>
+            <input type="email" class="form-control" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+          </div>
+          <div class="mb-3">
+            <label for="website" class="form-label">🌐 الموقع المطلوب</label>
+            <input type="text" class="form-control" id="website" placeholder="مثال: موقع متجر إلكتروني" required>
+          </div>
+          <button type="submit" class="btn w-100 text-white fw-bold">
+            <i class="bi bi-whatsapp"></i> إرسال عبر واتساب
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS تواصل عبر واتساب -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let email = document.getElementById("email").value;
+      let website = document.getElementById("website").value;
+
+      // رقم واتساب
+      let phone = "201068061560";
+
+      let message = `مرحبا، أود التواصل بخصوص موقع جديد 👨‍💻
+📧 الإيميل: ${email}
+🌐 الموقع المطلوب: ${website}`;
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+  </script>
+
+</body>
+</html>
